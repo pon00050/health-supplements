@@ -17,6 +17,13 @@ PARQUET_TABLES = {
     "products": "products.parquet",
     "ingredients": "ingredients.parquet",
     "licenses": "licenses.parquet",
+    "manufacturers": "manufacturers.parquet",
+    "individual_ingredients": "individual_ingredients.parquet",
+    "ingredient_approvals": "ingredient_approvals.parquet",
+    "raw_materials": "raw_materials.parquet",
+    "sales_registry": "sales_registry.parquet",
+    "sanctions": "sanctions.parquet",
+    "recalls": "recalls.parquet",
 }
 
 

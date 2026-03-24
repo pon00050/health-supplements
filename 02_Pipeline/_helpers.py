@@ -7,6 +7,9 @@ total-count discovery, page-range calculation, and fetch-with-retry.
 import os
 import time
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_URL = "http://openapi.foodsafetykorea.go.kr/api"
 

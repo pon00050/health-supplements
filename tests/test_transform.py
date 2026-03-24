@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent / "02_Pipeline"))
 
-from transform import transform_dataset, generate_run_summary
+from transform import transform_dataset, generate_run_summary, enrich_ingredient_approvals, dedup_approvals
 
 
 # ── transform_dataset ─────────────────────────────────────────────────────────
@@ -74,6 +74,39 @@ def test_generate_run_summary_contains_record_counts(tmp_data_dir):
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     assert summary["record_counts"]["ingredients"] == 5
     assert summary["record_counts"]["products"] == 100
+
+
+# ── enrich_ingredient_approvals ───────────────────────────────────────────────
+
+def test_enrich_adds_parsed_intake_columns():
+    """enrich_ingredient_approvals adds intk_low, intk_high, intk_unit, intk_component."""
+    df = pd.DataFrame([
+        {"DAY_INTK_CN": "은행잎 추출물로서 120 mg/일", "HF_FNCLTY_MTRAL_RCOGN_NO": "2006-1"},
+        {"DAY_INTK_CN": "홍경천추출물로서 200~600 mg", "HF_FNCLTY_MTRAL_RCOGN_NO": "2005-23"},
+        {"DAY_INTK_CN": ".", "HF_FNCLTY_MTRAL_RCOGN_NO": "2004-1"},
+    ])
+    result = enrich_ingredient_approvals(df)
+    assert {"intk_low", "intk_high", "intk_unit", "intk_component"}.issubset(result.columns)
+    assert result.loc[0, "intk_high"] == 120.0
+    assert result.loc[0, "intk_unit"] == "mg"
+    assert result.loc[0, "intk_component"] == "은행잎 추출물"
+    assert result.loc[1, "intk_low"] == 200.0
+    assert result.loc[1, "intk_high"] == 600.0
+    import math
+    assert math.isnan(result.loc[2, "intk_high"])
+
+
+def test_dedup_keeps_latest_approval():
+    """dedup_approvals keeps the record with the latest PRMS_DT per recognition number."""
+    df = pd.DataFrame([
+        {"HF_FNCLTY_MTRAL_RCOGN_NO": "2007-20", "PRMS_DT": "20071101", "DAY_INTK_CN": "old"},
+        {"HF_FNCLTY_MTRAL_RCOGN_NO": "2007-20", "PRMS_DT": "20120515", "DAY_INTK_CN": "new"},
+        {"HF_FNCLTY_MTRAL_RCOGN_NO": "2005-3",  "PRMS_DT": "20050211", "DAY_INTK_CN": "only"},
+    ])
+    result = dedup_approvals(df)
+    assert len(result) == 2
+    row_2007 = result[result["HF_FNCLTY_MTRAL_RCOGN_NO"] == "2007-20"].iloc[0]
+    assert row_2007["DAY_INTK_CN"] == "new"
 
 
 def test_generate_run_summary_contains_timestamp(tmp_data_dir):

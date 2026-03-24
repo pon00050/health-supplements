@@ -112,6 +112,174 @@ SAMPLE_I0060_RESPONSE = {
     }
 }
 
+# I-0020: 건강기능식품 전문.벤처제조업인허가 현황 (replaces I0060)
+SAMPLE_I0020_RESPONSE = {
+    "I-0020": {
+        "total_count": "1600",
+        "row": [
+            {
+                "LCNS_NO": "20040015039",
+                "BSSH_NM": "고려인삼과학주식회사",
+                "PRSDNT_NM": "홍길동",
+                "INDUTY_NM": "건강기능식품전문제조업",
+                "PRMS_DT": "20040201",
+                "TELNO": "031-000-0000",
+                "LOCP_ADDR": "경기도 성남시 분당구",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# I-0050: 건강기능식품 개별인정형 정보 (intake limits for 개별인정형 ingredients)
+SAMPLE_I0050_RESPONSE = {
+    "I-0050": {
+        "total_count": "472",
+        "row": [
+            {
+                "HF_FNCLTY_MTRAL_RCOGN_NO": "제2025-64",
+                "DAY_INTK_LOWLIMIT": "300",
+                "DAY_INTK_HIGHLIMIT": "900",
+                "WT_UNIT": "mg",
+                "RAWMTRL_NM": "마르멜로추출물",
+                "IFTKN_ATNT_MATR_CN": "이상사례 발생 시 섭취를 중단하고 전문가와 상담할 것",
+                "PRIMARY_FNCLTY": "관절건강에 도움을 줄 수 있음",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# I-0040: 건강기능식품 기능성 원료인정현황 (approval records)
+SAMPLE_I0040_RESPONSE = {
+    "I-0040": {
+        "total_count": "472",
+        "row": [
+            {
+                "HF_FNCLTY_MTRAL_RCOGN_NO": "제2025-64",
+                "PRMS_DT": "20250301",
+                "BSSH_NM": "바이오벤처주식회사",
+                "INDUTY_NM": "건강기능식품전문제조업",
+                "ADDR": "서울시 강남구",
+                "APLC_RAWMTRL_NM": "마르멜로추출물",
+                "FNCLTY_CN": "관절건강에 도움을 줄 수 있음",
+                "DAY_INTK_CN": "300mg ~ 900mg",
+                "IFTKN_ATNT_MATR_CN": "이상사례 발생 시 섭취를 중단하고 전문가와 상담할 것",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# C003: 건강기능식품 품목제조신고(원재료) — raw materials per product
+SAMPLE_C003_RESPONSE = {
+    "C003": {
+        "total_count": "3",
+        "row": [
+            {
+                "PRDLST_REPORT_NO": "200400260001",
+                "SHAP": "캡슐",
+                "PRMS_DT": "20040318",
+                "LAST_UPDT_DTM": "2020/01/14 14:38:53",
+                "PRDT_SHAP_CD_NM": "캡슐",
+                "LCNS_NO": "20040001",
+                "CRET_DTM": "2020/01/14 14:38:53",
+                "PRDLST_NM": "테스트제품",
+                "IFTKN_ATNT_MATR_CN": "섭취 시 주의사항",
+                "BSSH_NM": "테스트업체",
+                "STDR_STND": "성상, 비타민A",
+                "DISPOS": "",
+                "PRIMARY_FNCLTY": "눈 건강",
+                "POG_DAYCNT": "24",
+                "CSTDY_MTHD": "실온보관",
+                "NTK_MTHD": "1일 1회, 1캡슐",
+                "RAWMTRL_NM": "비타민A, 베타카로틴",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# I1290: 건강기능식품판매업 registry
+SAMPLE_I1290_RESPONSE = {
+    "I1290": {
+        "total_count": "2",
+        "row": [
+            {
+                "PRSDNT_NM": "홍길동",
+                "PRMS_DT": "20250115",
+                "LCNS_NO": "2025-건판-0001",
+                "INSTT_NM": "서울특별시",
+                "BSSH_NM": "테스트판매업체",
+                "TELNO": "02-1234-5678",
+                "LOCP_ADDR": "서울특별시 강남구",
+                "INDUTY_NM": "건강기능식품유통전문판매업",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# I0470: 행정처분결과
+SAMPLE_I0470_RESPONSE = {
+    "I0470": {
+        "total_count": "2",
+        "row": [
+            {
+                "PRSDNT_NM": "홍길동",
+                "LAST_UPDT_DTM": "2024/06/15",
+                "LCNS_NO": "20040001",
+                "DSPS_INSTTCD_NM": "식품의약품안전처",
+                "LAWORD_CD_NM": "건강기능식품에 관한 법률",
+                "DSPSDTLS_SEQ": "1",
+                "VILTCN": "허위표시 광고",
+                "ADDR": "서울특별시 서초구",
+                "PUBLIC_DT": "20240615",
+                "INDUTY_CD_NM": "건강기능식품전문제조업",
+                "DSPS_DCSNDT": "20240610",
+                "PRCSCITYPOINT_BSSHNM": "테스트업체",
+                "DSPS_BGNDT": "20240615",
+                "DSPS_TYPECD_NM": "영업정지",
+                "DSPS_ENDDT": "20240715",
+                "TELNO": "02-1234-5678",
+                "DSPSCN": "영업정지 1개월",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
+# I0490: 회수.판매중지 정보
+SAMPLE_I0490_RESPONSE = {
+    "I0490": {
+        "total_count": "1",
+        "row": [
+            {
+                "RTRVLPLANDOC_RTRVLMTHD": "소비자 반품",
+                "PRDLST_CD": "0600",
+                "RTRVLPRVNS": "기준 및 규격 부적합",
+                "FRMLCUNIT": "180캡슐",
+                "PRDLST_REPORT_NO": "200400260001",
+                "CRET_DTM": "2024/01/15",
+                "LCNS_NO": "20040001",
+                "DISTBTMLMT": "2025/12/31",
+                "PRDLST_TYPE": "건강기능식품",
+                "ADDR": "서울특별시 서초구",
+                "BRCDNO": "8801234567890",
+                "IMG_FILE_PATH": "",
+                "MNFDT": "2024/01/01",
+                "PRDTNM": "테스트제품",
+                "PRDLST_CD_NM": "건강기능식품",
+                "TELNO": "02-1234-5678",
+                "BSSHNM": "테스트업체",
+                "RTRVLDSUSE_SEQ": "1",
+                "RTRVL_GRDCD_NM": "1등급",
+            }
+        ],
+        "RESULT": {"MSG": "정상처리되었습니다.", "CODE": "INFO-000"},
+    }
+}
+
 SAMPLE_ERROR_RESPONSE = {
     "I0050": {
         "total_count": "0",
@@ -148,6 +316,21 @@ def sample_license_response():
 
 
 @pytest.fixture
+def sample_manufacturer_response():
+    return SAMPLE_I0020_RESPONSE
+
+
+@pytest.fixture
+def sample_indiv_ingredient_response():
+    return SAMPLE_I0050_RESPONSE
+
+
+@pytest.fixture
+def sample_ingredient_approval_response():
+    return SAMPLE_I0040_RESPONSE
+
+
+@pytest.fixture
 def sample_error_response():
     return SAMPLE_ERROR_RESPONSE
 
@@ -155,6 +338,26 @@ def sample_error_response():
 @pytest.fixture
 def sample_empty_response():
     return SAMPLE_EMPTY_RESPONSE
+
+
+@pytest.fixture
+def sample_raw_material_response():
+    return SAMPLE_C003_RESPONSE
+
+
+@pytest.fixture
+def sample_sales_registry_response():
+    return SAMPLE_I1290_RESPONSE
+
+
+@pytest.fixture
+def sample_sanction_response():
+    return SAMPLE_I0470_RESPONSE
+
+
+@pytest.fixture
+def sample_recall_response():
+    return SAMPLE_I0490_RESPONSE
 
 
 @pytest.fixture
