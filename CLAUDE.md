@@ -18,14 +18,17 @@ pytest tests/             # Run tests
 ```
 API (foodsafetykorea.go.kr)
   ↓
-02_Pipeline/extract_*.py   → 01_Data/raw/{type}/page_N.json
+pipeline/extract_*.py   → data/raw/{type}/page_N.json
   ↓
-02_Pipeline/parse_intake.py  (DAY_INTK_CN parser — used by transform)
+pipeline/parse_intake.py  (DAY_INTK_CN parser — used by transform)
   ↓
-02_Pipeline/transform.py   → 01_Data/processed/{type}.parquet + run_summary.json
+pipeline/transform.py   → data/processed/{type}.parquet + run_summary.json
                               ingredient_approvals.parquet gains intk_low/high/unit/component
   ↓
 src/db.py                  → DuckDB-in-memory query layer over parquet files
+  ↓
+src/rules.py               → combination-rule validation engine (v0.2)
+                               validates ingredient quantities against I2710 + ingredient_approvals limits
 ```
 
 ## API Inventory (confirmed 2026-03-23, real key approved)
@@ -74,29 +77,49 @@ Note: several service IDs use a hyphen (e.g. `I-0050`) — pass through literall
 
 ```bash
 # With sample key (limited data — good for development)
-python 02_Pipeline/extract_ingredients.py
-python 02_Pipeline/extract_products.py --sample 2   # 2 pages only
+python pipeline/extract_ingredients.py
+python pipeline/extract_products.py --sample 2   # 2 pages only
 
 # With real key (full data) — v0.0 datasets
-python 02_Pipeline/extract_products.py          # I0030  — 44,671 records
-python 02_Pipeline/extract_ingredients.py        # I2710  — 520 records
-python 02_Pipeline/extract_manufacturers.py      # I-0020 — 551 records
-python 02_Pipeline/extract_individual_ingredients.py  # I-0050 — 422 records
-python 02_Pipeline/extract_ingredient_approvals.py    # I-0040 — 751 records
+python pipeline/extract_products.py          # I0030  — 44,671 records
+python pipeline/extract_ingredients.py        # I2710  — 520 records
+python pipeline/extract_manufacturers.py      # I-0020 — 551 records
+python pipeline/extract_individual_ingredients.py  # I-0050 — 422 records
+python pipeline/extract_ingredient_approvals.py    # I-0040 — 751 records
 
 # v0.1 datasets
-python 02_Pipeline/extract_raw_materials.py      # C003   — 44,671 records (~45 pages)
-python 02_Pipeline/extract_sanctions.py          # I0470  — 5,772 records (~6 pages)
-python 02_Pipeline/extract_recalls.py            # I0490  — 335 records (1 page)
-python 02_Pipeline/extract_sales_registry.py     # I1290  — 123,018 records (~124 pages, slow)
+python pipeline/extract_raw_materials.py      # C003   — 44,671 records (~45 pages)
+python pipeline/extract_sanctions.py          # I0470  — 5,772 records (~6 pages)
+python pipeline/extract_recalls.py            # I0490  — 335 records (1 page)
+python pipeline/extract_sales_registry.py     # I1290  — 123,018 records (~124 pages, slow)
 
 # Transform all datasets to parquet (also parses DAY_INTK_CN in ingredient_approvals)
-python 02_Pipeline/transform.py
+python pipeline/transform.py
 
 # Verify
 python -c "from src.db import query; print(query('SELECT COUNT(*) AS n FROM products'))"
 python -c "from src.db import read_table; df = read_table('ingredient_approvals'); print(df[['HF_FNCLTY_MTRAL_RCOGN_NO','intk_high','intk_unit']].head())"
 ```
+
+## Validation engine (v0.2)
+
+```python
+from src.rules import validate_combination, Status
+
+results = validate_combination([
+    ("비타민 C", 500, "mg"),
+    ("마르멜로추출물", 400, "mg"),
+    ("프로바이오틱스", 1e9, "CFU"),
+])
+for r in results:
+    print(f"{r.ingredient_name}: {r.status.value} "
+          f"({r.quantity} {r.unit} vs {r.reference_low}-{r.reference_high} {r.reference_unit})")
+```
+
+Status codes: `PASS`, `EXCEEDS_UPPER`, `BELOW_LOWER`, `NO_LIMIT`, `UNKNOWN`, `UNIT_MISMATCH`
+
+Lookup order: I2710 PRDCT_NM → ingredient_approvals APLC_RAWMTRL_NM → ingredient_approvals intk_component.
+Unit families: mg/g/μg (mass, auto-converted) | CFU | IU | mL (must match exactly).
 
 ## Knowledge layer
 
