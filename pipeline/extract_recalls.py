@@ -3,7 +3,7 @@ Extractor for I0490 — 회수.판매중지 정보
 
 Product recall and sales suspension records (335 records).
 Joinable to I0030 on PRDLST_REPORT_NO and to I-0020 on LCNS_NO.
-Output: 01_Data/raw/recalls/page_NNN.json
+Output: data/raw/recalls/page_NNN.json
 """
 import json
 import argparse
@@ -17,7 +17,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I0490"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "recalls"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "recalls"
 
 
 def parse_recall_rows(rows: list[dict]) -> pd.DataFrame:

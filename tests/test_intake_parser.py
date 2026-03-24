@@ -1,5 +1,5 @@
 """
-Tests for 02_Pipeline/parse_intake.py
+Tests for pipeline/parse_intake.py
 
 All test inputs are derived from actual DAY_INTK_CN values in ingredient_approvals.parquet.
 """
@@ -7,7 +7,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "02_Pipeline"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "pipeline"))
 from parse_intake import parse_intake_text
 
 

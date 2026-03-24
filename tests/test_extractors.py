@@ -1,5 +1,5 @@
 """
-Tests for extractor scripts (02_Pipeline/extract_*.py)
+Tests for extractor scripts (pipeline/extract_*.py)
 
 Defines schema contracts and behavioural contracts.
 All tests use fixtures and mocks — no real network calls.
@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "02_Pipeline"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "pipeline"))
 
 from extract_ingredients import parse_ingredient_rows, extract_ingredients
 from extract_products import parse_product_rows, extract_products

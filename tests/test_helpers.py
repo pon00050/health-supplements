@@ -1,5 +1,5 @@
 """
-Tests for 02_Pipeline/_helpers.py
+Tests for pipeline/_helpers.py
 
 These tests define the contract for the shared API utilities.
 All tests use mocks — no real network calls.
@@ -10,7 +10,7 @@ import requests
 
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "02_Pipeline"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "pipeline"))
 
 from _helpers import (
     build_api_url,

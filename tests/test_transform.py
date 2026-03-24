@@ -1,5 +1,5 @@
 """
-Tests for 02_Pipeline/transform.py
+Tests for pipeline/transform.py
 
 Defines contracts for the raw JSON → consolidated parquet stage.
 """
@@ -9,7 +9,7 @@ import pandas as pd
 from pathlib import Path
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "02_Pipeline"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "pipeline"))
 
 from transform import transform_dataset, generate_run_summary, enrich_ingredient_approvals, dedup_approvals
 

@@ -24,7 +24,7 @@ These answers defined v0.1's scope: build the parser first, then integrate 4 new
 
 ## What Was Built
 
-### New module: `02_Pipeline/parse_intake.py`
+### New module: `pipeline/parse_intake.py`
 
 `parse_intake_text(text: str) -> dict | None`
 

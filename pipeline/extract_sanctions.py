@@ -3,7 +3,7 @@ Extractor for I0470 — 행정처분결과
 
 Sanction/administrative action history by operator (5,772 records).
 Joinable to I0030 and I-0020 on LCNS_NO.
-Output: 01_Data/raw/sanctions/page_NNN.json
+Output: data/raw/sanctions/page_NNN.json
 """
 import json
 import argparse
@@ -17,7 +17,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I0470"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "sanctions"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "sanctions"
 
 
 def parse_sanction_rows(rows: list[dict]) -> pd.DataFrame:

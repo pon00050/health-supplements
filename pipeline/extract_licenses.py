@@ -2,7 +2,7 @@
 Extractor for I0060 — 업소 인허가 (manufacturer licenses, ~1,600 records).
 
 Fetches all pages (2 max at 1,000/page) and writes JSON files to
-01_Data/raw/licenses/.
+data/raw/licenses/.
 
 Usage:
     python extract_licenses.py [--force] [--sleep SECONDS]
@@ -19,7 +19,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I0060"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "licenses"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "licenses"
 
 
 def parse_license_rows(rows: list[dict]) -> pd.DataFrame:

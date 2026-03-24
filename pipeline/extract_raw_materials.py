@@ -2,7 +2,7 @@
 Extractor for C003 — 건강기능식품 품목제조신고(원재료)
 
 Raw materials per product. Joins to I0030 on PRDLST_REPORT_NO.
-Output: 01_Data/raw/raw_materials/page_NNN.json
+Output: data/raw/raw_materials/page_NNN.json
 """
 import json
 import argparse
@@ -16,7 +16,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "C003"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "raw_materials"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "raw_materials"
 
 
 def parse_raw_material_rows(rows: list[dict]) -> pd.DataFrame:

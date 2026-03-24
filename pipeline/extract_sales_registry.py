@@ -3,7 +3,7 @@ Extractor for I1290 — 건강기능식품판매업
 
 Health functional food sales operator registry (123,018 records).
 Includes 맞춤형판매업 operators — target customers for compliance tool.
-Output: 01_Data/raw/sales_registry/page_NNN.json
+Output: data/raw/sales_registry/page_NNN.json
 """
 import json
 import argparse
@@ -17,7 +17,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I1290"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "sales_registry"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "sales_registry"
 
 
 def parse_sales_registry_rows(rows: list[dict]) -> pd.DataFrame:

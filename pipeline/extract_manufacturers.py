@@ -3,7 +3,7 @@ Extractor for I-0020 — 건강기능식품 전문.벤처제조업인허가 현�
 
 Replaces the old I0060 (업소 인허가) endpoint.
 Fetches all manufacturer license records and writes JSON files to
-01_Data/raw/manufacturers/.
+data/raw/manufacturers/.
 
 Usage:
     python extract_manufacturers.py [--force] [--sleep SECONDS]
@@ -20,7 +20,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I-0020"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "manufacturers"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "manufacturers"
 
 
 def parse_manufacturer_rows(rows: list[dict]) -> pd.DataFrame:

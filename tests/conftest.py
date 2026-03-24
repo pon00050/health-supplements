@@ -362,7 +362,7 @@ def sample_recall_response():
 
 @pytest.fixture
 def tmp_data_dir(tmp_path):
-    """Temporary directory mimicking 01_Data/{raw,processed}/ structure."""
+    """Temporary directory mimicking data/{raw,processed}/ structure."""
     raw = tmp_path / "raw"
     processed = tmp_path / "processed"
     for subdir in ("products", "ingredients", "licenses"):

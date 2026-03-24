@@ -10,7 +10,7 @@ from pathlib import Path
 # Allow HS_PROJECT_ROOT to override in CI or when running from a non-standard location
 PROJECT_ROOT = Path(os.environ.get("HS_PROJECT_ROOT", Path(__file__).parent.parent))
 
-RAW_DIR = PROJECT_ROOT / "01_Data" / "raw"
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
 
 # HS_DATA_DIR overrides the processed data directory (used in tests via monkeypatch)
-PROCESSED_DIR = Path(os.environ.get("HS_DATA_DIR", PROJECT_ROOT / "01_Data" / "processed"))
+PROCESSED_DIR = Path(os.environ.get("HS_DATA_DIR", PROJECT_ROOT / "data" / "processed"))

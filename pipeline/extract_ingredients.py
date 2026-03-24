@@ -2,7 +2,7 @@
 Extractor for I2710 — 고시형 원료 분류 (ingredient daily intake limits).
 
 Fetches all pages from the foodsafetykorea.go.kr API and writes
-one JSON file per page to 01_Data/raw/ingredients/.
+one JSON file per page to data/raw/ingredients/.
 
 Usage:
     python extract_ingredients.py [--force] [--sleep SECONDS]
@@ -19,7 +19,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I2710"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "ingredients"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "ingredients"
 
 
 def parse_ingredient_rows(rows: list[dict]) -> pd.DataFrame:

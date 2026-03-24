@@ -14,10 +14,10 @@ in-memory query layer.
 ```
 foodsafetykorea.go.kr API
   ↓
-02_Pipeline/extract_*.py    →   01_Data/raw/{dataset}/page_N.json
+pipeline/extract_*.py    →   data/raw/{dataset}/page_N.json
   ↓
-02_Pipeline/transform.py    →   01_Data/processed/{dataset}.parquet
-                                01_Data/processed/run_summary.json
+pipeline/transform.py    →   data/processed/{dataset}.parquet
+                                data/processed/run_summary.json
   ↓
 src/db.py                   →   DuckDB-in-memory query layer
 ```

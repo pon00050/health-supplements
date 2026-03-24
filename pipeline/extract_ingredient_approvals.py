@@ -5,7 +5,7 @@ Provides approval records for 개별인정형 ingredients: who applied,
 when approved, company details, functionality description, and
 daily intake as a single text field (DAY_INTK_CN).
 
-Writes JSON files to 01_Data/raw/ingredient_approvals/.
+Writes JSON files to data/raw/ingredient_approvals/.
 
 Usage:
     python extract_ingredient_approvals.py [--force] [--sleep SECONDS]
@@ -22,7 +22,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I-0040"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "ingredient_approvals"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "ingredient_approvals"
 
 
 def parse_ingredient_approval_rows(rows: list[dict]) -> pd.DataFrame:

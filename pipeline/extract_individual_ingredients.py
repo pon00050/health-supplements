@@ -4,7 +4,7 @@ Extractor for I-0050 — 건강기능식품 개별인정형 정보.
 Provides daily intake limits (low/high) for 개별인정형 ingredients —
 the individually approved track, parallel in structure to I2710 (고시형).
 
-Writes JSON files to 01_Data/raw/individual_ingredients/.
+Writes JSON files to data/raw/individual_ingredients/.
 
 Usage:
     python extract_individual_ingredients.py [--force] [--sleep SECONDS]
@@ -21,7 +21,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I-0050"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "individual_ingredients"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "individual_ingredients"
 
 
 def parse_indiv_ingredient_rows(rows: list[dict]) -> pd.DataFrame:

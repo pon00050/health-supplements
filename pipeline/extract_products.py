@@ -2,7 +2,7 @@
 Extractor for I0030 — 품목제조신고 (product registry, 44,642 records).
 
 Fetches all pages and writes one JSON file per page to
-01_Data/raw/products/.
+data/raw/products/.
 
 Usage:
     python extract_products.py [--force] [--sample N] [--sleep SECONDS]
@@ -19,7 +19,7 @@ import pandas as pd
 from _helpers import fetch_page, get_total_count, calculate_pages, get_api_key
 
 SERVICE_ID = "I0030"
-DEFAULT_RAW_DIR = Path(__file__).parent.parent / "01_Data" / "raw" / "products"
+DEFAULT_RAW_DIR = Path(__file__).parent.parent / "data" / "raw" / "products"
 
 
 def parse_product_rows(rows: list[dict]) -> pd.DataFrame:
